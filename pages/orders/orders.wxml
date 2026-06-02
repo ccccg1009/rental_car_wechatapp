@@ -1,0 +1,53 @@
+<view class="page-shell orders-page">
+  <view class="orders-header">
+    <view>
+      <text class="orders-title">我的租车订单</text>
+      <text class="orders-subtitle">本地保存最近预订记录</text>
+    </view>
+    <button wx:if="{{orders.length > 0}}" class="clear-button" bindtap="clearOrders">清空</button>
+  </view>
+
+  <view wx:if="{{orders.length > 0}}" class="order-list">
+    <view class="order-card" wx:for="{{orders}}" wx:key="id">
+      <view class="order-top">
+        <view>
+          <text class="order-name">{{item.carName}}</text>
+          <text class="order-id">{{item.id}}</text>
+        </view>
+        <text class="status">{{item.status}}</text>
+      </view>
+
+      <view class="order-route">
+        <view>
+          <text class="route-label">取车</text>
+          <text class="route-value">{{item.pickupCity}} · {{item.pickupDate}}</text>
+        </view>
+        <text class="route-arrow">→</text>
+        <view>
+          <text class="route-label">还车</text>
+          <text class="route-value">{{item.returnCity}} · {{item.returnDate}}</text>
+        </view>
+      </view>
+
+      <view class="order-meta">
+        <text>{{item.days}}天 · {{item.carTag}}</text>
+        <text>下单 {{item.createdAt}}</text>
+      </view>
+
+      <view class="order-footer">
+        <view>
+          <text class="total-label">订单金额</text>
+          <text class="total-price">¥{{item.total}}</text>
+        </view>
+        <button class="ghost-button cancel-button" data-id="{{item.id}}" bindtap="removeOrder">取消订单</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-orders">
+    <view class="empty-visual">CAR</view>
+    <text class="empty-title">还没有订单</text>
+    <text class="empty-desc">选择一辆车，确认预订后会显示在这里。</text>
+    <button class="primary-button home-button" bindtap="goHome">去选车</button>
+  </view>
+</view>

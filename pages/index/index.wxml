@@ -1,0 +1,102 @@
+<view class="page-shell home-page">
+  <view class="hero">
+    <image class="hero-image" src="/assets/car-hero.jpg" mode="aspectFill" />
+    <view class="hero-shade"></view>
+    <view class="hero-copy">
+      <text class="hero-kicker">城市自驾 / 商务出行</text>
+      <text class="hero-title">今天就把车订好</text>
+      <text class="hero-subtitle">按天计费，门店取还，费用明细清楚可见。</text>
+    </view>
+  </view>
+
+  <view class="search-panel">
+    <view class="city-row">
+      <picker class="city-picker" mode="selector" range="{{cities}}" bindchange="onPickupCityChange">
+        <view class="field">
+          <text class="field-label">取车城市</text>
+          <text class="field-value">{{pickupCity}}</text>
+        </view>
+      </picker>
+      <view class="swap-mark">→</view>
+      <picker class="city-picker" mode="selector" range="{{cities}}" bindchange="onReturnCityChange">
+        <view class="field">
+          <text class="field-label">还车城市</text>
+          <text class="field-value">{{returnCity}}</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="date-row">
+      <picker class="date-picker" mode="date" value="{{pickupDate}}" bindchange="onPickupDateChange">
+        <view class="field compact">
+          <text class="field-label">取车日期</text>
+          <text class="field-value">{{pickupDate}}</text>
+        </view>
+      </picker>
+      <picker class="date-picker" mode="date" value="{{returnDate}}" bindchange="onReturnDateChange">
+        <view class="field compact">
+          <text class="field-label">还车日期</text>
+          <text class="field-value">{{returnDate}}</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="keyword-box">
+      <text class="keyword-icon">⌕</text>
+      <input placeholder="搜索车型、门店或能源类型" value="{{keyword}}" bindinput="onKeywordInput" />
+    </view>
+  </view>
+
+  <scroll-view class="category-strip" scroll-x enable-flex>
+    <button
+      wx:for="{{categories}}"
+      wx:key="id"
+      class="category-chip {{activeCategory === item.id ? 'active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onCategoryTap"
+    >
+      {{item.name}}
+    </button>
+  </scroll-view>
+
+  <view class="section-heading">
+    <text class="section-title">推荐车辆</text>
+    <text class="result-count">{{filteredCars.length}} 辆可租</text>
+  </view>
+
+  <view class="car-list">
+    <view
+      wx:for="{{filteredCars}}"
+      wx:key="id"
+      class="car-card"
+      data-id="{{item.id}}"
+      bindtap="goDetail"
+    >
+      <view class="car-visual" style="background: {{item.color}};">
+        <image class="car-thumb" src="/assets/car-hero.jpg" mode="aspectFill" />
+      </view>
+      <view class="car-info">
+        <view class="car-title-row">
+          <text class="car-name">{{item.name}}</text>
+          <text class="rating">★ {{item.rating}}</text>
+        </view>
+        <text class="car-tag">{{item.tag}} · {{item.location}}</text>
+        <view class="spec-row">
+          <text>{{item.seats}}座</text>
+          <text>{{item.power}}</text>
+          <text>{{item.transmission}}</text>
+        </view>
+        <view class="price-row">
+          <text class="price">¥{{item.price}}</text>
+          <text class="price-unit">/天起</text>
+          <text class="book-text">查看</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{filteredCars.length === 0}}" class="empty-state">
+    <text class="empty-title">没有匹配车辆</text>
+    <text class="empty-desc">换个车型分类或关键词再试。</text>
+  </view>
+</view>

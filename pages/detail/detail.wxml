@@ -1,0 +1,105 @@
+<view class="page-shell detail-page" wx:if="{{car}}">
+  <view class="detail-hero">
+    <image class="detail-image" src="/assets/car-hero.jpg" mode="aspectFill" />
+    <view class="detail-badge">{{car.tag}}</view>
+  </view>
+
+  <view class="summary">
+    <view>
+      <text class="detail-name">{{car.name}}</text>
+      <text class="detail-location">{{car.location}} · {{pickupCity}}取车</text>
+    </view>
+    <view class="daily-price">
+      <text class="daily-number">¥{{car.price}}</text>
+      <text class="daily-unit">/天</text>
+    </view>
+  </view>
+
+  <view class="spec-grid">
+    <view class="spec-item">
+      <text class="spec-value">{{car.seats}}座</text>
+      <text class="spec-label">座位</text>
+    </view>
+    <view class="spec-item">
+      <text class="spec-value">{{car.power}}</text>
+      <text class="spec-label">能源</text>
+    </view>
+    <view class="spec-item">
+      <text class="spec-value">{{car.transmission}}</text>
+      <text class="spec-label">挡位</text>
+    </view>
+    <view class="spec-item">
+      <text class="spec-value">{{car.range}}</text>
+      <text class="spec-label">里程</text>
+    </view>
+  </view>
+
+  <view class="route-panel">
+    <view class="route-node">
+      <text class="node-dot start"></text>
+      <view>
+        <text class="route-title">{{pickupCity}}取车</text>
+        <text class="route-desc">{{pickupDate}}</text>
+      </view>
+    </view>
+    <view class="route-line"></view>
+    <view class="route-node">
+      <text class="node-dot end"></text>
+      <view>
+        <text class="route-title">{{returnCity}}还车</text>
+        <text class="route-desc">{{returnDate}} · 共{{days}}天</text>
+      </view>
+    </view>
+  </view>
+
+  <text class="section-title">保障方案</text>
+  <view class="option-list">
+    <button
+      wx:for="{{insuranceOptions}}"
+      wx:key="id"
+      class="option-row {{selectedInsurance === item.id ? 'selected' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onInsuranceTap"
+    >
+      <view>
+        <text class="option-title">{{item.name}}</text>
+        <text class="option-desc">{{item.desc}}</text>
+      </view>
+      <text class="option-price">{{item.price === 0 ? '已含' : '+¥' + item.price + '/天'}}</text>
+    </button>
+  </view>
+
+  <text class="section-title">增值服务</text>
+  <view class="addon-grid">
+    <button
+      wx:for="{{addonOptions}}"
+      wx:key="id"
+      class="addon-item {{selectedAddons[item.id] ? 'selected' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onAddonTap"
+    >
+      <text class="addon-name">{{item.name}}</text>
+      <text class="addon-price">+¥{{item.price}}/天</text>
+    </button>
+  </view>
+
+  <text class="section-title">费用明细</text>
+  <view class="bill-panel">
+    <view class="bill-row" wx:for="{{priceLines}}" wx:key="name">
+      <text>{{item.name}}</text>
+      <text>¥{{item.value}}</text>
+    </view>
+    <view class="bill-total">
+      <text>合计</text>
+      <text>¥{{total}}</text>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view>
+      <text class="bottom-label">应付合计</text>
+      <text class="bottom-price">¥{{total}}</text>
+    </view>
+    <button class="primary-button reserve-button" bindtap="submitOrder">确认预订</button>
+  </view>
+</view>
